@@ -1,0 +1,41 @@
+﻿<Window x:Class="WpfApp2.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d" Style="{StaticResource Window}"
+        Title="ProductWindow" Height="800" Width="1400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Rectangle Grid.RowSpan="2" Fill="#7FFF00"/>
+        <Rectangle Grid.ColumnSpan="2" Fill="#7FFF00"/>
+        <Image Source="/Res/Icon.JPG"/>
+        <TextBlock x:Name="UserInfoBlock" Grid.Column="1"
+                   HorizontalAlignment="Right" FontSize="20"
+                   Text="{Binding UserInfo}"/>
+        <Button Grid.Row="1" HorizontalAlignment="Center"
+                VerticalAlignment="Bottom" Content="Выход"
+                Margin="0 0 0 15" Click="Button_Logout"/>
+
+        <WrapPanel Grid.Column="1" HorizontalAlignment="Left"
+                   VerticalAlignment="Center">
+            <Button Content="Назад" Margin="5" Click="GoBack_Click"/>
+            <Button Content="Вперёд" Margin="5" Click="GoForward_Click"/>
+        </WrapPanel>
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <Button Content="Продукты" Click="Button_Product"/>
+            <Button Content="Создать" Click="Button_create"/>
+        </StackPanel>
+        <Frame x:Name="MainFrame" Grid.Row="1" Grid.Column="1"
+               NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
